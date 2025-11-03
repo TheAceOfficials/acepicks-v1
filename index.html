@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcePicks - Discover What to Watch Next</title>
+    <meta name="description" content="AI-powered recommendations for Movies, TV Shows, Anime, and Manga. Powered by TMDb, AniList, Cohere, and Gemini.">
+    <meta name="keywords" content="movies, tv shows, anime, manga, recommendations, AI, entertainment">
+    <meta property="og:title" content="AcePicks - Discover What to Watch Next">
+    <meta property="og:description" content="AI-powered recommendations for Movies, TV Shows, Anime, and Manga">
+    <meta name="twitter:title" content="AcePicks - Discover What to Watch Next">
+    <meta name="twitter:description" content="AI-powered recommendations for Movies, TV Shows, Anime, and Manga">
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style type="text/tailwindcss">
+    @layer theme {
+        :root {
+            --primary-color: #6a00ff;
+            --secondary-color: #9d5cff;
+            --bg-dark: #0a0a0a;
+            --bg-card: #1a1a1a;
+        }
+    }
+
+    @layer base {
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a0a2e 100%);
+            color: #ffffff;
+        }
+        
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary-color) var(--bg-dark);
+        }
+        
+        *::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        *::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        
+        *::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+    }
+
+    @layer components {
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 24px rgba(106, 0, 255, 0.3);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            box-shadow: 0 4px 16px rgba(106, 0, 255, 0.5);
+            transform: translateY(-2px);
+        }
+    }
+
+    @layer utilities {
+        .glow {
+            box-shadow: 0 0 20px rgba(157, 92, 255, 0.6);
+        }
+    }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel" src="components/Header.js"></script>
+    <script type="text/babel" src="components/SearchBar.js"></script>
+    <script type="text/babel" src="components/EngineToggle.js"></script>
+    <script type="text/babel" src="components/ContentCard.js"></script>
+    <script type="text/babel" src="components/CarouselRow.js"></script>
+    <script type="text/babel" src="components/Loader.js"></script>
+    <script type="text/babel" src="utils/api.js"></script>
+    <script type="text/babel" src="app.js"></script>
+</body>
+</html>
